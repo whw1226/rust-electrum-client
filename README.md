@@ -10,6 +10,22 @@
 
 Bitcoin Electrum client library. Supports plaintext, TLS and Onion servers.
 
+## Reading the example output
+
+Run `cargo run --example ssl` to print the server features. The [TLS](examples/ssl.rs) and [plaintext](examples/plaintext.rs) examples use different ports on the same host. Changing transport alone does not switch Bitcoin networks.
+
+The examples use debug formatting, so `genesis_hash` appears as 32 decimal bytes. To compare it with the block hash shown at height 0 in an explorer, replace the final `println!` in either example with:
+
+```rust,ignore
+let features = res.expect("server.features failed");
+for byte in features.genesis_hash {
+    print!("{byte:02x}");
+}
+println!();
+```
+
+Keep the bytes in the order returned by the server. Two digits per byte preserve leading zeroes. Choose an explorer for the intended network first. The [Bitcoin explorer table](https://github.com/Chain-Love/chain-love/blob/main/listings/specific-networks/bitcoin/explorers.csv) on [Chain.Love](https://www.chain.love/) distinguishes mainnet and testnet in the `chain` column.
+
 ## Security Policy
 
 To report a security issue, please refer to the [security policy](SECURITY.md).
